@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Laya Resorts | Luxury Eco-Sanctuary & Spa Maldives</title>
+    <meta name="description" content="Experience the pinnacle of sustainable luxury at Laya Resorts. Private oceanfront villas, organic dining, and holistic wellness in the heart of the Maldives.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        laya: {
+                            gold: '#C5A059',     
+                            goldLight: '#E5C585',
+                            dark: '#0F172A',     
+                            sand: '#FAF9F6',     
+                            stone: '#E6E2DD',
+                            moss: '#3A4D39',     
+                            bgLight: '#F8F5F2'   
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
+                        'shimmer': 'shimmer 2.5s infinite linear',
+                        'ken-burns': 'kenBurns 20s infinite alternate',
+                        'spin-slow': 'spin 12s linear infinite',
+                        'draw-border': 'drawBorder 2s ease-in-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        kenBurns: {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.1)' }
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-1000px 0' },
+                            '100%': { backgroundPosition: '1000px 0' }
+                        },
+                        drawBorder: {
+                            '0%': { width: '0%', height: '0%', opacity: '0' },
+                            '100%': { width: '100%', height: '100%', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* --- Loaders --- */
+        #loader-wrapper {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        /* Desktop Curtain Loader */
+        .curtain {
+            position: absolute;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background-color: #0F172A;
+            transition: transform 1.2s cubic-bezier(0.8, 0, 0.2, 1);
+            z-index: 10;
+        }
+        .curtain-left { left: 0; transform-origin: left; }
+        .curtain-right { right: 0; transform-origin: right; }
+        
+        .loader-content {
+            position: relative;
+            z-index: 20;
+            text-align: center;
+            transition: opacity 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Mobile Fade Loader */
+        .mobile-loader-bg {
+            position: absolute;
+            inset: 0;
+            background-color: #0F172A;
+            z-index: 10;
+            transition: opacity 0.8s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Loader Open States */
+        .loader-open .curtain-left { transform: translateX(-100%); }
+        .loader-open .curtain-right { transform: translateX(100%); }
+        .loader-open .loader-content { opacity: 0; }
+        .loader-open .mobile-loader-bg { opacity: 0; }
+
+        /* --- Scroll Animations --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-100 { transition-delay: 0.1s; }
+        .reveal-delay-200 { transition-delay: 0.2s; }
+        .reveal-delay-300 { transition-delay: 0.3s; }
+
+        /* --- Typography & UI Details --- */
+        .text-gradient-gold {
+            background: linear-gradient(to right, #C5A059, #F3E5AB, #C5A059);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shimmer 3s linear infinite;
+        }
+
+        /* Professional Button Styles */
+        .btn-gold {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            z-index: 1;
+        }
+        .btn-gold::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background-color: #C5A059;
+            transition: width 0.4s ease;
+            z-index: -1;
+        }
+        .btn-gold:hover::before {
+            width: 100%;
+        }
+        .btn-gold:hover {
+            color: white;
+            border-color: #C5A059;
+        }
+
+        /* Sticky Summary Card */
+        .sticky-summary {
+            position: sticky;
+            top: 100px;
+        }
+
+        /* Page Transition */
+        .page-section {
+            display: none;
+            opacity: 0;
+            animation: pageFadeIn 0.6s ease-out forwards;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes pageFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Testimonial Slideshow */
+        .testimonial-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            pointer-events: none;
+        }
+        .testimonial-slide.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+            position: relative;
+        }
+
+        /* Form Styles */
+        .form-input {
+            background: transparent;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #C5A059;
+            box-shadow: 0 0 0 1px #C5A059;
+        }
+        
+        /* --- Scrollbar Hiding Utility --- */
+        .scrollbar-hide {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Horizontal Scroll Snap */
+        .snap-x-mandatory {
+            scroll-snap-type: x mandatory;
+        }
+        .snap-center {
+            scroll-snap-align: center;
+        }
+        
+        /* Mobile Menu Animations */
+        .mobile-menu-item {
+            opacity: 0;
+            transform: translateX(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .menu-open .mobile-menu-item {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-laya-sand text-laya-dark antialiased overflow-x-hidden selection:bg-laya-gold selection:text-white">
+
+    <!-- LOADERS WRAPPER -->
+    <div id="loader-wrapper">
+        
+        <!-- DESKTOP LOADER (Hidden on mobile/tablet) -->
+        <div id="desktop-loader" class="hidden lg:flex items-center justify-center w-full h-full">
+            <div class="curtain curtain-left"></div>
+            <div class="curtain curtain-right"></div>
+            <div class="loader-content w-full px-4">
+                <h1 class="text-8xl font-serif text-gradient-gold tracking-widest uppercase mb-2">Laya</h1>
+                <p class="text-gray-400 text-sm tracking-[0.5em] uppercase font-light mb-8">Resorts & Spa</p>
+                <div class="h-6 mb-4 overflow-hidden">
+                    <p id="desktop-status" class="text-white/60 text-xs font-light uppercase tracking-widest animate-pulse">Awakening the senses...</p>
+                </div>
+                <div class="w-64 h-[1px] bg-gray-800 relative overflow-hidden">
+                    <div id="desktop-progress" class="absolute top-0 left-0 h-full bg-laya-gold transition-all duration-100" style="width: 0%"></div>
+                </div>
+                <p id="desktop-percent" class="text-laya-gold text-xs mt-4 font-mono">0%</p>
+            </div>
+        </div>
+
+        <!-- MOBILE/TABLET LOADER (Elegant & Timeless) -->
+        <div id="mobile-loader" class="flex lg:hidden flex-col items-center justify-center w-full h-full mobile-loader-bg z-50">
+            <div class="relative w-32 h-32 mb-10 flex items-center justify-center">
+                <!-- Slow Rotating Ring -->
+                <div class="absolute inset-0 border-[0.5px] border-laya-gold/20 rounded-full animate-spin-slow"></div>
+                <!-- Reverse Rotating Inner Ring -->
+                <div class="absolute inset-4 border-[0.5px] border-laya-gold/40 rounded-full animate-spin-slow" style="animation-direction: reverse; animation-duration: 15s;"></div>
+                <!-- Center Diamond -->
+                <div class="absolute w-12 h-12 border border-laya-gold rotate-45 opacity-80 animate-pulse"></div>
+                <!-- Logo Letter -->
+                <span class="relative font-serif text-4xl text-laya-gold z-10">L</span>
+            </div>
+            
+            <h2 class="text-2xl font-serif text-white/90 tracking-[0.2em] uppercase mb-3 animate-fade-in-up">Laya</h2>
+            <div class="flex items-center gap-3 animate-fade-in-up" style="animation-delay: 0.2s;">
+                <div class="w-8 h-[0.5px] bg-laya-gold/50"></div>
+                <p class="text-laya-gold/80 text-[10px] uppercase tracking-[0.3em]">Sanctuary</p>
+                <div class="w-8 h-[0.5px] bg-laya-gold/50"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 bg-transparent py-6">
+        <div class="container mx-auto px-6 md:px-12 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" onclick="router('home'); return false;" class="group cursor-pointer z-50 relative">
+                <span class="text-2xl font-serif font-bold text-white tracking-[0.2em] uppercase group-hover:text-laya-gold transition-colors duration-300 drop-shadow-md">Laya</span>
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex space-x-10 items-center">
+                <a href="#" onclick="router('home'); return false;" class="nav-link text-white/90 hover:text-laya-gold transition text-xs font-medium tracking-widest uppercase drop-shadow-md relative group">Home <span class="absolute -bottom-2 left-0 w-0 h-0.5 bg-laya-gold transition-all group-hover:w-full"></span></a>
+                <a href="#" onclick="router('about'); return false;" class="nav-link text-white/90 hover:text-laya-gold transition text-xs font-medium tracking-widest uppercase drop-shadow-md relative group">About <span class="absolute -bottom-2 left-0 w-0 h-0.5 bg-laya-gold transition-all group-hover:w-full"></span></a>
+                <a href="#" onclick="router('suites'); return false;" class="nav-link text-white/90 hover:text-laya-gold transition text-xs font-medium tracking-widest uppercase drop-shadow-md relative group">Suites <span class="absolute -bottom-2 left-0 w-0 h-0.5 bg-laya-gold transition-all group-hover:w-full"></span></a>
+                <a href="#" onclick="router('experience'); return false;" class="nav-link text-white/90 hover:text-laya-gold transition text-xs font-medium tracking-widest uppercase drop-shadow-md relative group">Experience <span class="absolute -bottom-2 left-0 w-0 h-0.5 bg-laya-gold transition-all group-hover:w-full"></span></a>
+                <a href="#" onclick="router('booking'); return false;" class="btn-gold px-8 py-3 border border-white text-white text-xs font-bold uppercase tracking-widest hover:border-laya-gold shadow-lg backdrop-blur-sm">
+                    Reserve Stay
+                </a>
+            </div>
+
+            <!-- Mobile Button -->
+            <button id="mobile-menu-btn" class="lg:hidden text-white focus:outline-none group z-50 p-2">
+                <div class="space-y-1.5">
+                    <span class="block w-8 h-0.5 bg-white group-hover:bg-laya-gold transition-colors shadow-sm"></span>
+                    <span class="block w-6 h-0.5 bg-white group-hover:bg-laya-gold transition-colors ml-auto shadow-sm"></span>
+                    <span class="block w-8 h-0.5 bg-white group-hover:bg-laya-gold transition-colors shadow-sm"></span>
+                </div>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-laya-dark/90 backdrop-blur-xl z-40 transform translate-x-full transition-transform duration-500 flex flex-col justify-center items-center space-y-8 lg:hidden">
+            <button id="close-menu-btn" class="absolute top-8 right-8 text-white hover:text-laya-gold p-2">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+            <div class="flex flex-col items-center space-y-8 w-full px-6">
+                <a href="#" onclick="router('home'); toggleMenu(); return false;" class="mobile-menu-item text-3xl text-white hover:text-laya-gold font-serif tracking-wide" style="transition-delay: 0.1s">Home</a>
+                <a href="#" onclick="router('about'); toggleMenu(); return false;" class="mobile-menu-item text-3xl text-white hover:text-laya-gold font-serif tracking-wide" style="transition-delay: 0.2s">About</a>
+                <a href="#" onclick="router('suites'); toggleMenu(); return false;" class="mobile-menu-item text-3xl text-white hover:text-laya-gold font-serif tracking-wide" style="transition-delay: 0.3s">Suites</a>
+                <a href="#" onclick="router('experience'); toggleMenu(); return false;" class="mobile-menu-item text-3xl text-white hover:text-laya-gold font-serif tracking-wide" style="transition-delay: 0.4s">Experience</a>
+                <div class="w-12 h-[1px] bg-white/20 mobile-menu-item" style="transition-delay: 0.5s"></div>
+                <a href="#" onclick="router('booking'); toggleMenu(); return false;" class="mobile-menu-item text-xl text-laya-gold border border-laya-gold px-8 py-3 uppercase tracking-widest hover:bg-laya-gold hover:text-laya-dark transition duration-300" style="transition-delay: 0.6s">Reserve Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= PAGE: HOME ================= -->
+    <div id="home" class="page-section active min-h-screen">
+        
+        <!-- SECTION 1: Hero -->
+        <header class="relative h-screen flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <!-- Ken Burns Effect Image -->
+                <div class="absolute inset-0 bg-cover bg-center animate-ken-burns" style="background-image: url('https://images.unsplash.com/photo-1540541338287-41700207dee6?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
+                <div class="absolute inset-0 bg-gradient-to-b from-laya-dark/60 via-transparent to-laya-dark/80"></div>
+            </div>
+
+            <div class="relative z-10 text-center px-4 max-w-6xl mx-auto mt-20">
+                <div class="flex items-center justify-center gap-4 mb-6 animate-fade-in-up" style="animation-delay: 0.2s;">
+                    <span class="h-[1px] w-12 bg-laya-gold"></span>
+                    <p class="text-laya-gold text-xs md:text-sm tracking-[0.4em] uppercase">The Art of Relaxation</p>
+                    <span class="h-[1px] w-12 bg-laya-gold"></span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl lg:text-9xl font-serif text-white mb-8 leading-tight animate-fade-in-up" style="animation-delay: 0.4s;">
+                    Awaken Your <br/><span class="italic font-light text-laya-goldLight">Senses</span>
+                </h1>
+                
+                <p class="text-gray-200 text-sm md:text-lg font-light mb-12 max-w-xl mx-auto leading-relaxed animate-fade-in-up drop-shadow-md" style="animation-delay: 0.6s;">
+                    Escape to a sanctuary where the ocean meets the sky. Laya Resorts offers an unparalleled blend of sustainable luxury and timeless elegance.
+                </p>
+                
+                <div class="flex flex-col md:flex-row gap-6 justify-center animate-fade-in-up" style="animation-delay: 0.8s;">
+                    <button onclick="router('suites')" class="btn-gold px-10 py-4 border border-laya-gold text-laya-gold text-xs font-bold uppercase tracking-widest bg-black/20 backdrop-blur-sm hover:bg-laya-gold hover:text-white transition">
+                        Explore Suites
+                    </button>
+                    <button onclick="router('booking')" class="btn-gold px-10 py-4 bg-white text-laya-dark text-xs font-bold uppercase tracking-widest hover:bg-gray-200 transition border border-white">
+                        Book Your Stay
+                    </button>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-white/70 cursor-pointer hover:text-white transition" onclick="document.getElementById('philosophy').scrollIntoView({behavior: 'smooth'})">
+                <i data-lucide="chevron-down" class="w-8 h-8"></i>
+            </div>
+        </header>
+
+        <!-- SECTION 2: Philosophy / Intro -->
+        <section id="philosophy" class="py-32 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col lg:flex-row items-center gap-20">
+                    <div class="lg:w-1/2 reveal">
+                        <span class="text-laya-gold text-xs font-bold tracking-[0.2em] uppercase mb-4 block">Our Vision</span>
+                        <h2 class="text-5xl font-serif text-laya-dark mb-8 leading-tight">The Laya <span class="italic text-laya-gold">Standard</span></h2>
+                        <div class="w-20 h-[1px] bg-laya-gold mb-8"></div>
+                        <p class="text-gray-500 font-light leading-relaxed mb-6 text-lg">
+                            We believe true luxury lies in the details that go unnoticed. From the thread count of our sustainable linens to the organic sourcing of our culinary ingredients, every aspect of your stay is curated to ensure absolute peace of mind.
+                        </p>
+                        <p class="text-gray-500 font-light leading-relaxed text-lg">
+                            Our architecture pays homage to local heritage, using reclaimed wood and volcanic stone to blur the lines between indoors and the majestic outdoors.
+                        </p>
+                        <button onclick="router('about')" class="mt-10 text-laya-gold uppercase tracking-widest text-xs font-bold border-b border-laya-gold pb-1 hover:text-laya-dark hover:border-laya-dark transition">Read Our Story</button>
+                    </div>
+                    <div class="lg:w-1/2 grid grid-cols-2 gap-6 reveal reveal-delay-200">
+                        <div class="space-y-6 mt-12">
+                            <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-80 object-cover rounded-sm shadow-xl hover:scale-[1.02] transition duration-700">
+                        </div>
+                        <div class="space-y-6">
+                            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-80 object-cover rounded-sm shadow-xl hover:scale-[1.02] transition duration-700">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Featured Accommodation (Horizontal Scroll) -->
+        <section class="py-24 bg-laya-sand overflow-hidden border-t border-laya-stone/30">
+            <div class="container mx-auto px-6 mb-12 flex justify-between items-end reveal">
+                <div>
+                    <span class="text-laya-gold text-xs font-bold tracking-[0.2em] uppercase">Accommodations</span>
+                    <h2 class="text-4xl font-serif text-laya-dark mt-2">Private Sanctuaries</h2>
+                    <p class="lg:hidden text-xs text-laya-gold/70 tracking-widest mt-2 animate-pulse flex items-center"><span class="mr-2">Swipe for more</span> <i data-lucide="arrow-right" class="w-3 h-3"></i></p>
+                </div>
+                <div class="hidden md:flex gap-2 items-center text-laya-gold">
+                    <span class="text-xs uppercase tracking-widest mr-2">Swipe</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </div>
+            </div>
+
+            <div class="flex overflow-x-auto snap-x-mandatory space-x-8 px-6 pb-12 scrollbar-hide reveal reveal-delay-200">
+                <!-- Card 1 -->
+                <div class="min-w-[85vw] md:min-w-[450px] snap-center group cursor-pointer" onclick="router('suites')">
+                    <div class="h-[550px] overflow-hidden rounded-sm relative shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transition duration-1000 group-hover:scale-110">
+                        
+                        <!-- Translucent Glass Card -->
+                        <div class="absolute bottom-6 left-6 right-6 p-6 bg-white/10 backdrop-blur-md border border-white/20 rounded-sm text-white transition-all duration-500 group-hover:-translate-y-2">
+                            <div class="flex justify-between items-end border-b border-white/20 pb-4 mb-3">
+                                <h3 class="text-2xl font-serif">Oceanfront Villa</h3>
+                                <span class="text-lg font-serif italic text-laya-gold">$450</span>
+                            </div>
+                            <p class="text-xs font-light text-gray-200 line-clamp-2 mb-4">Direct access to the turquoise lagoon with a private plunge pool and sun deck.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] uppercase tracking-widest text-laya-gold font-bold">View Details</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-laya-gold"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Card 2 -->
+                 <div class="min-w-[85vw] md:min-w-[450px] snap-center group cursor-pointer" onclick="router('suites')">
+                    <div class="h-[550px] overflow-hidden rounded-sm relative shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transition duration-1000 group-hover:scale-110">
+                        
+                        <!-- Translucent Glass Card -->
+                         <div class="absolute bottom-6 left-6 right-6 p-6 bg-white/10 backdrop-blur-md border border-white/20 rounded-sm text-white transition-all duration-500 group-hover:-translate-y-2">
+                            <div class="flex justify-between items-end border-b border-white/20 pb-4 mb-3">
+                                <h3 class="text-2xl font-serif">Forest Sanctuary</h3>
+                                <span class="text-lg font-serif italic text-laya-gold">$650</span>
+                            </div>
+                            <p class="text-xs font-light text-gray-200 line-clamp-2 mb-4">Hidden amidst the jungle canopy, offering ultimate privacy and bird's eye views.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] uppercase tracking-widest text-laya-gold font-bold">View Details</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-laya-gold"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Card 3 -->
+                 <div class="min-w-[85vw] md:min-w-[450px] snap-center group cursor-pointer" onclick="router('suites')">
+                    <div class="h-[550px] overflow-hidden rounded-sm relative shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transition duration-1000 group-hover:scale-110">
+                        
+                        <!-- Translucent Glass Card -->
+                         <div class="absolute bottom-6 left-6 right-6 p-6 bg-white/10 backdrop-blur-md border border-white/20 rounded-sm text-white transition-all duration-500 group-hover:-translate-y-2">
+                            <div class="flex justify-between items-end border-b border-white/20 pb-4 mb-3">
+                                <h3 class="text-2xl font-serif">Royal Penthouse</h3>
+                                <span class="text-lg font-serif italic text-laya-gold">$1200</span>
+                            </div>
+                            <p class="text-xs font-light text-gray-200 line-clamp-2 mb-4">The crown jewel of Laya. Two floors of opulence, private cinema, and butler service.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] uppercase tracking-widest text-laya-gold font-bold">View Details</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-laya-gold"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Dining Experience -->
+        <section class="py-32 bg-laya-dark text-white relative overflow-hidden">
+            <!-- Decorative Background -->
+            <div class="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none">
+                <div class="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-laya-gold to-transparent"></div>
+            </div>
+            
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="flex flex-col md:flex-row items-center gap-16">
+                    <div class="md:w-1/2 mb-12 md:mb-0 reveal">
+                        <span class="text-laya-gold text-xs font-bold tracking-[0.2em] uppercase">Culinary Journey</span>
+                        <h2 class="text-5xl md:text-6xl font-serif mt-4 mb-8 leading-none">A Taste of <br/> the <span class="italic text-laya-gold">Ocean</span></h2>
+                        <p class="text-gray-400 font-light leading-relaxed mb-8 max-w-md text-lg">
+                            Our three award-winning restaurants source 80% of ingredients from our on-island organic gardens and the surrounding reefs.
+                        </p>
+                        <div class="space-y-6">
+                            <div class="flex items-start group cursor-pointer">
+                                <span class="text-2xl font-serif text-laya-gold mr-4 group-hover:scale-110 transition">01.</span>
+                                <div>
+                                    <h4 class="text-xl font-serif group-hover:text-laya-gold transition">Azure</h4>
+                                    <p class="text-sm text-gray-500">Fine Seafood Dining over the water.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start group cursor-pointer">
+                                <span class="text-2xl font-serif text-laya-gold mr-4 group-hover:scale-110 transition">02.</span>
+                                <div>
+                                    <h4 class="text-xl font-serif group-hover:text-laya-gold transition">The Roots</h4>
+                                    <p class="text-sm text-gray-500">Organic Farm-to-Table experience.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="router('experience')" class="mt-12 btn-gold px-8 py-3 border border-laya-gold text-laya-gold hover:bg-laya-gold hover:text-white transition uppercase text-xs font-bold tracking-widest">View Menus</button>
+                    </div>
+                    <div class="md:w-1/2 relative reveal reveal-delay-200">
+                        <div class="relative z-10">
+                            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="rounded-sm shadow-2xl grayscale hover:grayscale-0 transition duration-700 transform hover:-translate-y-4">
+                        </div>
+                        <!-- Decorative Frame -->
+                        <div class="absolute top-8 -right-8 w-full h-full border border-laya-gold/30 z-0 hidden md:block"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: Wellness & Spa (Improved) -->
+        <section class="py-32 bg-stone-50">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col items-center text-center mb-20 reveal">
+                    <span class="text-laya-gold text-xs font-bold tracking-[0.2em] uppercase mb-2">Wellness</span>
+                    <h2 class="text-5xl font-serif text-laya-dark">Holistic Restoration</h2>
+                    <div class="w-16 h-[1px] bg-laya-gold mt-6"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Featured: Yoga Pavilion -->
+                    <div class="lg:col-span-2 relative h-[500px] group overflow-hidden rounded-sm reveal cursor-pointer shadow-xl" onclick="router('experience')">
+                        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" class="w-full h-full object-cover transition duration-1000 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex flex-col justify-end p-10">
+                            <div class="transform translate-y-4 group-hover:translate-y-0 transition duration-500">
+                                <h3 class="text-3xl font-serif text-white mb-3">The Yoga Pavilion</h3>
+                                <p class="text-gray-200 font-light max-w-xl leading-relaxed mb-6 opacity-0 group-hover:opacity-100 transition duration-500 delay-100">
+                                    Begin your day with a sun salutation overlooking the endless Indian Ocean. Our open-air pavilion hosts daily sunrise and sunset sessions led by master practitioners from Kerala.
+                                </p>
+                                <span class="text-xs uppercase tracking-widest text-laya-gold border-b border-laya-gold pb-1">View Schedule</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: The Spa -->
+                    <div class="relative h-96 group overflow-hidden rounded-sm reveal reveal-delay-100 shadow-lg cursor-pointer" onclick="router('experience')">
+                        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transition duration-1000 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition duration-500 flex flex-col justify-center items-center text-center p-8">
+                            <div class="w-16 h-16 rounded-full border border-white/30 flex items-center justify-center mb-6 backdrop-blur-sm group-hover:bg-white/10 transition">
+                                <i data-lucide="flower-2" class="w-8 h-8 text-white opacity-90"></i>
+                            </div>
+                            <h3 class="text-2xl font-serif text-white mb-2">Laya Spa</h3>
+                            <p class="text-gray-200 text-sm font-light opacity-0 group-hover:opacity-100 transition duration-500 transform translate-y-2 group-hover:translate-y-0">Himalayan Salt Stone Massage</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Hydrotherapy -->
+                    <div class="relative h-96 group overflow-hidden rounded-sm reveal reveal-delay-200 shadow-lg cursor-pointer" onclick="router('experience')">
+                        <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transition duration-1000 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition duration-500 flex flex-col justify-center items-center text-center p-8">
+                            <div class="w-16 h-16 rounded-full border border-white/30 flex items-center justify-center mb-6 backdrop-blur-sm group-hover:bg-white/10 transition">
+                                <i data-lucide="droplets" class="w-8 h-8 text-white opacity-90"></i>
+                            </div>
+                            <h3 class="text-2xl font-serif text-white mb-2">Hydrotherapy</h3>
+                            <p class="text-gray-200 text-sm font-light opacity-0 group-hover:opacity-100 transition duration-500 transform translate-y-2 group-hover:translate-y-0">Thermal Pools & Ice Baths</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: Testimonials Slideshow -->
+        <section class="py-32 bg-laya-sand relative overflow-hidden border-t border-laya-stone/50">
+            <div class="container mx-auto px-6 text-center relative z-10 reveal">
+                <i data-lucide="quote" class="w-10 h-10 text-laya-gold mx-auto mb-12 opacity-50"></i>
+                
+                <!-- Carousel Container -->
+                <div id="testimonial-carousel" class="relative h-48 md:h-40 max-w-4xl mx-auto">
+                    <!-- Slide 1 -->
+                    <div class="testimonial-slide active">
+                        <blockquote class="text-2xl md:text-4xl font-serif italic leading-relaxed mb-8 text-laya-dark">
+                            "Laya isn't just a hotel; it's a spiritual reset. The attention to detail and the harmony with nature is unlike anything else in the Maldives."
+                        </blockquote>
+                        <cite class="not-italic text-xs tracking-[0.2em] text-laya-gold uppercase font-bold">— Eleanor R., Vogue Travel</cite>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="testimonial-slide">
+                         <blockquote class="text-2xl md:text-4xl font-serif italic leading-relaxed mb-8 text-laya-dark">
+                            "From the personalized butler service to the zero-waste dining, Laya sets a new standard for conscious luxury. Truly unforgettable."
+                        </blockquote>
+                        <cite class="not-italic text-xs tracking-[0.2em] text-laya-gold uppercase font-bold">— James & Sarah, Honeymoon Guests</cite>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="testimonial-slide">
+                         <blockquote class="text-2xl md:text-4xl font-serif italic leading-relaxed mb-8 text-laya-dark">
+                            "The architectural beauty is stunning, but it's the staff's warmth that makes you never want to leave. A perfect 10/10."
+                        </blockquote>
+                        <cite class="not-italic text-xs tracking-[0.2em] text-laya-gold uppercase font-bold">— The Architectural Digest</cite>
+                    </div>
+                </div>
+                
+                <!-- Indicators -->
+                <div class="flex justify-center gap-3 mt-8">
+                    <button onclick="setTestimonial(0)" class="w-1.5 h-1.5 bg-laya-dark rounded-full transition-all duration-300 hover:scale-150 testimonial-dot active"></button>
+                    <button onclick="setTestimonial(1)" class="w-1.5 h-1.5 bg-gray-300 rounded-full transition-all duration-300 hover:scale-150 testimonial-dot"></button>
+                    <button onclick="setTestimonial(2)" class="w-1.5 h-1.5 bg-gray-300 rounded-full transition-all duration-300 hover:scale-150 testimonial-dot"></button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ================= PAGE: BOOKING (Redesigned) ================= -->
+    <div id="booking" class="page-section pt-24 min-h-screen bg-laya-sand">
+        <div class="container mx-auto px-6 py-12">
+            <!-- Booking Header -->
+            <div class="text-center max-w-3xl mx-auto mb-12 animate-fade-in-up">
+                <h2 class="text-4xl font-serif text-laya-dark mb-4">Your Sanctuary Awaits</h2>
+                <p class="text-gray-500 font-light">Book directly with us for the best rates and exclusive privileges.</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8 max-w-6xl mx-auto">
+                
+                <!-- Sidebar: Benefits -->
+                <div class="lg:w-1/4 order-2 lg:order-1 space-y-6 animate-fade-in-up" style="animation-delay: 0.1s;">
+                    <div class="bg-white p-6 rounded-sm shadow-md border-t-4 border-laya-gold">
+                        <h4 class="font-serif text-lg mb-4 text-laya-dark">Why Book Direct?</h4>
+                        <ul class="space-y-4 text-sm text-gray-600">
+                            <li class="flex items-start">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-laya-gold mt-0.5 mr-3"></i>
+                                <span>Best Rate Guarantee</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-laya-gold mt-0.5 mr-3"></i>
+                                <span>Complimentary Spa Treatment</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-laya-gold mt-0.5 mr-3"></i>
+                                <span>Early Check-in / Late Check-out</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-laya-gold mt-0.5 mr-3"></i>
+                                <span>No Hidden Fees</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-laya-dark text-white p-6 rounded-sm shadow-md text-center">
+                        <i data-lucide="phone" class="w-6 h-6 mx-auto mb-3 text-laya-gold"></i>
+                        <p class="text-xs uppercase tracking-widest mb-2">Need Assistance?</p>
+                        <p class="font-serif text-xl">+960 123 4567</p>
+                    </div>
+                </div>
+
+                <!-- Main Booking Form -->
+                <div class="lg:w-2/4 order-1 lg:order-2">
+                    <div class="bg-white shadow-xl p-8 md:p-10 rounded-sm animate-fade-in-up">
+                        <form onsubmit="event.preventDefault(); alert('Request sent to reservation desk. A concierge will contact you shortly.');" class="space-y-8">
+                            
+                            <!-- Section: Dates -->
+                            <div class="space-y-4">
+                                <h3 class="text-xs uppercase tracking-widest text-laya-gold font-bold border-b border-gray-100 pb-2">Travel Dates</h3>
+                                <div class="grid grid-cols-2 gap-6">
+                                    <div class="group">
+                                        <label class="block text-xs text-gray-400 mb-1 group-focus-within:text-laya-gold transition">Check In</label>
+                                        <input type="date" id="checkIn" class="form-input w-full p-3 text-sm text-laya-dark bg-gray-50 rounded-sm focus:bg-white" onchange="calculateTotal()">
+                                    </div>
+                                    <div class="group">
+                                        <label class="block text-xs text-gray-400 mb-1 group-focus-within:text-laya-gold transition">Check Out</label>
+                                        <input type="date" id="checkOut" class="form-input w-full p-3 text-sm text-laya-dark bg-gray-50 rounded-sm focus:bg-white" onchange="calculateTotal()">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Section: Accommodation -->
+                            <div class="space-y-4">
+                                <h3 class="text-xs uppercase tracking-widest text-laya-gold font-bold border-b border-gray-100 pb-2">Selection</h3>
+                                <div class="space-y-3">
+                                    <label class="flex items-center justify-between p-4 border border-gray-200 rounded-sm cursor-pointer hover:border-laya-gold hover:bg-laya-gold/5 transition group">
+                                        <div class="flex items-center">
+                                            <input type="radio" name="room" value="450" class="w-4 h-4 text-laya-gold border-gray-300 focus:ring-laya-gold" checked onchange="updateRoomDisplay('Oceanfront Villa', 450)">
+                                            <div class="ml-3">
+                                                <span class="block font-serif text-laya-dark">Oceanfront Villa</span>
+                                                <span class="block text-xs text-gray-400">2 Adults</span>
+                                            </div>
+                                        </div>
+                                        <span class="text-sm font-bold text-laya-dark group-hover:text-laya-gold transition">$450</span>
+                                    </label>
+                                    <label class="flex items-center justify-between p-4 border border-gray-200 rounded-sm cursor-pointer hover:border-laya-gold hover:bg-laya-gold/5 transition group">
+                                        <div class="flex items-center">
+                                            <input type="radio" name="room" value="650" class="w-4 h-4 text-laya-gold border-gray-300 focus:ring-laya-gold" onchange="updateRoomDisplay('Grand Water Villa', 650)">
+                                            <div class="ml-3">
+                                                <span class="block font-serif text-laya-dark">Grand Water Villa</span>
+                                                <span class="block text-xs text-gray-400">2 Adults + 1 Child</span>
+                                            </div>
+                                        </div>
+                                        <span class="text-sm font-bold text-laya-dark group-hover:text-laya-gold transition">$650</span>
+                                    </label>
+                                    <label class="flex items-center justify-between p-4 border border-gray-200 rounded-sm cursor-pointer hover:border-laya-gold hover:bg-laya-gold/5 transition group">
+                                        <div class="flex items-center">
+                                            <input type="radio" name="room" value="1200" class="w-4 h-4 text-laya-gold border-gray-300 focus:ring-laya-gold" onchange="updateRoomDisplay('Sunset Residence', 1200)">
+                                            <div class="ml-3">
+                                                <span class="block font-serif text-laya-dark">Sunset Residence</span>
+                                                <span class="block text-xs text-gray-400">Sleeps 6</span>
+                                            </div>
+                                        </div>
+                                        <span class="text-sm font-bold text-laya-dark group-hover:text-laya-gold transition">$1200</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Section: Guest Info -->
+                            <div class="space-y-4">
+                                <h3 class="text-xs uppercase tracking-widest text-laya-gold font-bold border-b border-gray-100 pb-2">Guest Details</h3>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <input type="text" placeholder="First Name" class="form-input w-full p-3 text-sm rounded-sm" required>
+                                    <input type="text" placeholder="Last Name" class="form-input w-full p-3 text-sm rounded-sm" required>
+                                </div>
+                                <input type="email" placeholder="Email Address" class="form-input w-full p-3 text-sm rounded-sm" required>
+                                <textarea placeholder="Special Requests (Dietary, Occasions...)" class="form-input w-full p-3 text-sm rounded-sm h-20 resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full btn-gold py-4 bg-laya-dark text-white font-bold uppercase tracking-widest text-sm shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300">
+                                Confirm Booking Request
+                            </button>
+                            <p class="text-[10px] text-center text-gray-400">Payment collected upon arrival. Cancellation free up to 48 hours prior.</p>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Sidebar Summary (Sticky) -->
+                <div class="lg:w-1/4 order-3 lg:order-3">
+                    <div class="sticky-summary bg-white p-6 rounded-sm shadow-lg border border-gray-100 animate-fade-in-up" style="animation-delay: 0.2s;">
+                        <h3 class="font-serif text-xl mb-6 text-center">Reservation Summary</h3>
+                        
+                        <div class="space-y-4 border-b border-gray-100 pb-6 mb-6">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">Room</span>
+                                <span class="text-right font-medium text-laya-dark" id="summary-room-name">Oceanfront Villa</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">Rate</span>
+                                <span class="text-right text-laya-dark" id="summary-rate">$450</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">Nights</span>
+                                <span class="text-right text-laya-dark" id="summary-nights">--</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">Taxes & Fees</span>
+                                <span class="text-right text-laya-dark">Incl.</span>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-laya-gold uppercase tracking-widest text-xs font-bold">Total</span>
+                            <span class="text-2xl font-serif text-laya-dark" id="summary-total">$0</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PAGE: ABOUT ================= -->
+    <div id="about" class="page-section pt-24 min-h-screen bg-laya-sand">
+        
+        <!-- About Hero -->
+        <header class="relative bg-laya-dark h-[50vh] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-cover bg-center opacity-40" style="background-image: url('https://images.unsplash.com/photo-1542382433-e5c98616c61f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
+            <div class="relative z-10 text-center text-white p-8 animate-fade-in-up">
+                <h1 class="text-5xl md:text-7xl font-serif mb-4">Our Story</h1>
+                <p class="text-laya-gold tracking-[0.3em] uppercase text-xs">A Decade of Conscious Luxury</p>
+            </div>
+        </header>
+
+        <!-- SECTION 1: Philosophy (Detailed) -->
+        <section class="py-32 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col lg:flex-row gap-16">
+                    <div class="lg:w-1/2 reveal">
+                        <span class="text-laya-gold text-xs font-bold tracking-[0.2em] uppercase mb-4 block">The Beginning</span>
+                        <h2 class="text-4xl font-serif text-laya-dark mb-6">Born from a Reverence for the <span class="italic text-laya-gold">Ocean</span></h2>
+                        <div class="w-16 h-[1px] bg-laya-gold mb-8"></div>
+                        <p class="text-gray-600 leading-relaxed mb-6 font-light text-lg">
+                            Laya, meaning "Rhythm" in the ancient tongue, was conceived not just as a hotel, but as a pause in the chaotic melody of modern life. Our founder, a Maldivian conservationist, envisioned a place where the grandeur of luxury coexisted with absolute ecological responsibility.
+                        </p>
+                        <p class="text-gray-600 leading-relaxed font-light text-lg">
+                            Every villa, every meal, and every interaction is designed to honor the natural rhythm of the atoll. This commitment defines the Laya experience: a harmony found only when true comfort respects its surroundings.
+                        </p>
+                    </div>
+                    <div class="lg:w-1/2 relative reveal reveal-delay-200">
+                        <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Laya Architecture" class="relative z-10 w-full h-[500px] object-cover shadow-2xl rounded-sm">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Sustainability Pledge -->
+        <section class="py-24 bg-laya-sand border-t border-b border-laya-stone/50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 reveal">
+                    <span class="text-laya-gold text-xs font-bold tracking-[0.2em] uppercase mb-2 block">Eco-Pledge</span>
+                    <h2 class="text-4xl font-serif text-laya-dark">Our Zero-Impact Promise</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                    <!-- Stat 1 -->
+                    <div class="text-center p-6 bg-white rounded-sm shadow-md reveal">
+                        <i data-lucide="leaf" class="w-8 h-8 text-laya-moss mx-auto mb-4"></i>
+                        <h3 class="text-3xl font-serif text-laya-dark mb-2">90%</h3>
+                        <p class="text-sm text-gray-500">Local & Organic Produce from our hydroponic gardens.</p>
+                    </div>
+                    <!-- Stat 2 -->
+                    <div class="text-center p-6 bg-white rounded-sm shadow-md reveal reveal-delay-100">
+                        <i data-lucide="droplet" class="w-8 h-8 text-blue-500 mx-auto mb-4"></i>
+                        <h3 class="text-3xl font-serif text-laya-dark mb-2">100%</h3>
+                        <p class="text-sm text-gray-500">Rainwater harvested and processed in our desalination plant.</p>
+                    </div>
+                    <!-- Stat 3 -->
+                    <div class="text-center p-6 bg-white rounded-sm shadow-md reveal reveal-delay-200">
+                        <i data-lucide="wind" class="w-8 h-8 text-laya-gold mx-auto mb-4"></i>
+                        <h3 class="text-3xl font-serif text-laya-dark mb-2">Carbon Neutral</h3>
+                        <p class="text-sm text-gray-500">Powered entirely by solar and wind energy grids.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: The Team -->
+        <section class="py-32 bg-white">
+            <div class="container mx-auto px-6 text-center reveal">
+                <span class="text-laya-gold text-xs font-bold tracking-[0.2em] uppercase mb-2 block">Our People</span>
+                <h2 class="text-4xl font-serif text-laya-dark mb-12">The Laya Family</h2>
+                
+                <div class="max-w-4xl mx-auto text-lg text-gray-600 font-light leading-relaxed">
+                    <p>
+                        Our commitment to hospitality is embodied by our team. Each member, from your dedicated butler to our resident marine biologist, is trained to anticipate your needs with grace and discretion. We are committed to empowering the local community, with 70% of our staff hailing from the surrounding Maldivian atolls, ensuring an authentic and culturally rich experience for every guest.
+                    </p>
+                </div>
+                <button onclick="router('experience')" class="mt-12 btn-gold px-8 py-3 border border-laya-gold text-laya-gold hover:bg-laya-gold hover:text-white transition uppercase text-xs font-bold tracking-widest">Meet the Team</button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ================= PAGE: SUITES ================= -->
+    <div id="suites" class="page-section pt-24 min-h-screen bg-laya-sand">
+        
+        <!-- Suites Hero -->
+        <header class="relative bg-laya-dark h-[60vh] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-cover bg-center opacity-40 animate-ken-burns" style="background-image: url('https://images.unsplash.com/photo-1571896172778-fa6c888e2ae8?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
+            <div class="relative z-10 text-center text-white p-8 animate-fade-in-up">
+                <h1 class="text-6xl md:text-8xl font-serif mb-4">The Collection</h1>
+                <p class="text-laya-gold tracking-[0.3em] uppercase text-sm">Where the horizon is your private view</p>
+            </div>
+        </header>
+
+        <!-- Suites Grid -->
+        <section class="py-32">
+            <div class="container mx-auto px-6">
+                
+                <!-- Suite 1: Oceanfront Villa (Ground Level) -->
+                <div class="mb-24 reveal">
+                    <div class="flex flex-col lg:flex-row gap-12 items-center">
+                        <div class="lg:w-3/5 relative group h-[450px] overflow-hidden rounded-sm shadow-xl">
+                            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover transition duration-1000 group-hover:scale-105">
+                        </div>
+                        <div class="lg:w-2/5">
+                            <span class="text-laya-gold text-xs font-bold tracking-[0.2em] uppercase mb-2 block">Beachside</span>
+                            <h2 class="text-4xl font-serif text-laya-dark mb-6">Oceanfront Villa</h2>
+                            <p class="text-gray-600 leading-relaxed mb-6 font-light">
+                                Your private slice of sand. These villas offer expansive outdoor living spaces, a secluded plunge pool, and steps leading directly to the turquoise lagoon. A perfect blend of island tranquility and bespoke modern comfort.
+                            </p>
+                            <ul class="space-y-2 text-sm text-gray-600 mb-6">
+                                <li class="flex items-center"><i data-lucide="users" class="w-4 h-4 mr-3 text-laya-gold"></i> 140 sqm | Sleeps 2 adults</li>
+                                <li class="flex items-center"><i data-lucide="bathtub" class="w-4 h-4 mr-3 text-laya-gold"></i> Outdoor Rain Shower & Tub</li>
+                                <li class="flex items-center"><i data-lucide="sun" class="w-4 h-4 mr-3 text-laya-gold"></i> Private Beach Access & Sun Deck</li>
+                            </ul>
+                            <button onclick="prefillBooking('Oceanfront Villa', 450)" class="btn-gold px-8 py-3 border border-laya-gold text-laya-gold uppercase text-xs font-bold tracking-widest hover:bg-laya-gold hover:text-white transition">Book from $450/night</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suite 2: Grand Water Villa (Overwater) -->
+                <div class="mb-24 reveal">
+                    <div class="flex flex-col lg:flex-row-reverse gap-12 items-center">
+                        <div class="lg:w-3/5 relative group h-[450px] overflow-hidden rounded-sm shadow-xl">
+                            <img src="https://images.unsplash.com/photo-1596394334057-08018e612f02?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover transition duration-1000 group-hover:scale-105">
+                        </div>
+                        <div class="lg:w-2/5">
+                            <span class="text-laya-gold text-xs font-bold tracking-[0.2em] uppercase mb-2 block">Signature</span>
+                            <h2 class="text-4xl font-serif text-laya-dark mb-6">Grand Water Villa</h2>
+                            <p class="text-gray-600 leading-relaxed mb-6 font-light">
+                                Suspended above the shimmering lagoon, offering breathtaking 360-degree ocean views. Features a glass floor panel in the living room and a sprawling terrace with direct steps into the reef.
+                            </p>
+                            <ul class="space-y-2 text-sm text-gray-600 mb-6">
+                                <li class="flex items-center"><i data-lucide="users" class="w-4 h-4 mr-3 text-laya-gold"></i> 180 sqm | Sleeps 2 adults + 1 child</li>
+                                <li class="flex items-center"><i data-lucide="swimmer" class="w-4 h-4 mr-3 text-laya-gold"></i> Ocean-fed infinity pool</li>
+                                <li class="flex items-center"><i data-lucide="binoculars" class="w-4 h-4 mr-3 text-laya-gold"></i> Glass Floor Viewing Panel</li>
+                            </ul>
+                            <button onclick="prefillBooking('Grand Water Villa', 650)" class="btn-gold px-8 py-3 border border-laya-gold text-laya-gold uppercase text-xs font-bold tracking-widest hover:bg-laya-gold hover:text-white transition">Book from $650/night</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suite 3: Sunset Family Residence (Multi-bedroom) -->
+                <div class="reveal">
+                    <div class="flex flex-col lg:flex-row gap-12 items-center">
+                        <div class="lg:w-3/5 relative group h-[450px] overflow-hidden rounded-sm shadow-xl">
+                            <img src="https://images.unsplash.com/photo-1544984243-ec57ea1e722c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover transition duration-1000 group-hover:scale-105">
+                        </div>
+                        <div class="lg:w-2/5">
+                            <span class="text-laya-gold text-xs font-bold tracking-[0.2em] uppercase mb-2 block">Residences</span>
+                            <h2 class="text-4xl font-serif text-laya-dark mb-6">Sunset Residence</h2>
+                            <p class="text-gray-600 leading-relaxed mb-6 font-light">
+                                Designed for large families or groups, this two-bedroom, two-story residence boasts a dedicated dining pavilion, a full kitchen, and a private wine cellar, perfectly positioned to capture the breathtaking Maldivian sunset.
+                            </p>
+                            <ul class="space-y-2 text-sm text-gray-600 mb-6">
+                                <li class="flex items-center"><i data-lucide="users" class="w-4 h-4 mr-3 text-laya-gold"></i> 300 sqm | Sleeps 6 guests</li>
+                                <li class="flex items-center"><i data-lucide="chef-hat" class="w-4 h-4 mr-3 text-laya-gold"></i> Personal Butler & Private Chef option</li>
+                                <li class="flex items-center"><i data-lucide="wine" class="w-4 h-4 mr-3 text-laya-gold"></i> Dedicated Sunset View Terrace</li>
+                            </ul>
+                            <button onclick="prefillBooking('Sunset Residence', 1200)" class="btn-gold px-8 py-3 border border-laya-gold text-laya-gold uppercase text-xs font-bold tracking-widest hover:bg-laya-gold hover:text-white transition">Book from $1200/night</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ================= PAGE: EXPERIENCE ================= -->
+    <div id="experience" class="page-section pt-24 min-h-screen bg-laya-sand">
+        
+        <!-- Experience Hero -->
+        <header class="relative bg-laya-dark h-[50vh] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-cover bg-center opacity-40" style="background-image: url('https://images.unsplash.com/photo-1543362145-31a316b1464c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
+            <div class="relative z-10 text-center text-white p-8 animate-fade-in-up">
+                <h1 class="text-5xl md:text-7xl font-serif mb-4">The Laya Experience</h1>
+                <p class="text-laya-gold tracking-[0.3em] uppercase text-xs">A world designed around you</p>
+            </div>
+        </header>
+
+        <!-- SECTION 1: Culinary Arts -->
+        <section class="py-32 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 reveal">
+                    <span class="text-laya-gold text-xs font-bold tracking-[0.2em] uppercase mb-2 block">Gastronomy</span>
+                    <h2 class="text-4xl font-serif text-laya-dark">A World of <span class="italic text-laya-gold">Flavour</span></h2>
+                    <p class="text-gray-500 max-w-2xl mx-auto mt-4">Three unique dining concepts, each committed to freshness, sustainability, and unparalleled ambiance. Dietary needs are always catered for.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Dining 1: Azure -->
+                    <div class="relative group h-96 overflow-hidden rounded-sm shadow-lg reveal">
+                        <img src="https://images.unsplash.com/photo-1557499641-f76e3ae439f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transition duration-1000 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-6 transition duration-300 group-hover:bg-black/60">
+                            <h3 class="text-2xl font-serif text-white mb-1">Azure</h3>
+                            <p class="text-xs text-laya-gold uppercase tracking-widest mb-3">Fine Dining (Seafood)</p>
+                            <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition duration-500">Overwater pavilion serving the day's fresh catch with French-Asian influence.</p>
+                        </div>
+                    </div>
+                    <!-- Dining 2: The Roots -->
+                    <div class="relative group h-96 overflow-hidden rounded-sm shadow-lg reveal reveal-delay-100">
+                        <img src="https://images.unsplash.com/photo-1574888746366-07973740e21a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transition duration-1000 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-6 transition duration-300 group-hover:bg-black/60">
+                            <h3 class="text-2xl font-serif text-white mb-1">The Roots</h3>
+                            <p class="text-xs text-laya-gold uppercase tracking-widest mb-3">Farm to Table (Vegan/Organic)</p>
+                            <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition duration-500">A true island-grown experience using ingredients harvested hours before service.</p>
+                        </div>
+                    </div>
+                    <!-- Dining 3: Sand Bar -->
+                    <div class="relative group h-96 overflow-hidden rounded-sm shadow-lg reveal reveal-delay-200">
+                        <img src="https://images.unsplash.com/photo-1551632367-96a603e85e48?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transition duration-1000 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-6 transition duration-300 group-hover:bg-black/60">
+                            <h3 class="text-2xl font-serif text-white mb-1">Sand Bar</h3>
+                            <p class="text-xs text-laya-gold uppercase tracking-widest mb-3">Signature Cocktails</p>
+                            <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition duration-500">Sunset cocktails and light fare right on the beach, with live acoustic music.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Ocean Adventure -->
+        <section class="py-32 bg-laya-dark text-white">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col lg:flex-row gap-16 items-center">
+                    <div class="lg:w-1/2 reveal">
+                        <span class="text-laya-gold text-xs font-bold tracking-[0.2em] uppercase mb-4 block">Adventure</span>
+                        <h2 class="text-4xl font-serif mb-6">Ocean & <span class="italic text-laya-gold">Reef</span></h2>
+                        <p class="text-gray-400 leading-relaxed mb-8 font-light text-lg">
+                            The Maldives is an aquatic playground. Our marine center offers complimentary snorkeling gear, private guided dives, and sailing lessons. Discover untouched coral gardens and swim alongside manta rays and whale sharks.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="flex items-center text-sm"><i data-lucide="sailboat" class="w-4 h-4 mr-3 text-laya-gold"></i> Sunset Sailing Tours</div>
+                            <div class="flex items-center text-sm"><i data-lucide="fish-o" class="w-4 h-4 mr-3 text-laya-gold"></i> PADI Dive Center</div>
+                            <div class="flex items-center text-sm"><i data-lucide="anchor" class="w-4 h-4 mr-3 text-laya-gold"></i> Private Yacht Charters</div>
+                            <div class="flex items-center text-sm"><i data-lucide="message-square" class="w-4 h-4 mr-3 text-laya-gold"></i> Marine Conservation Talks</div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 relative reveal reveal-delay-200">
+                        <img src="https://images.unsplash.com/photo-1547432646-03f90b62e49c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Snorkeling" class="w-full h-[500px] object-cover rounded-sm shadow-2xl">
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECTION 3: Wellness & Spa Deep Dive -->
+        <section class="py-32 bg-laya-sand">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 reveal">
+                    <span class="text-laya-gold text-xs font-bold tracking-[0.2em] uppercase mb-2 block">Restoration</span>
+                    <h2 class="text-4xl font-serif text-laya-dark">The <span class="italic text-laya-moss">Sanctuary</span> Spa</h2>
+                </div>
+
+                <div class="flex flex-col lg:flex-row gap-12 items-stretch">
+                    <div class="lg:w-2/3 reveal">
+                        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Spa Interior" class="w-full h-96 object-cover rounded-sm shadow-lg mb-8">
+                        <p class="text-gray-600 leading-relaxed font-light text-lg">
+                            Our Sanctuary Spa integrates ancient healing rituals with modern science. Treatments utilize organic, locally sourced oils and herbs. Explore the full menu from Ayurvedic therapies to deep tissue renewal and crystal healing sessions.
+                        </p>
+                    </div>
+                    <div class="lg:w-1/3 reveal reveal-delay-100 bg-white p-8 rounded-sm shadow-lg space-y-4 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-serif text-laya-dark mb-4 border-b border-laya-gold/30 pb-2">Featured Services</h3>
+                            <ul class="space-y-3 text-sm text-gray-700">
+                                <li class="font-medium">Ayurvedic Rejuvenation</li>
+                                <li>Signature Ocean Ritual (90 min)</li>
+                                <li class="font-medium">Hydrotherapy Circuit Access</li>
+                                <li>Private Couple's Massage Pavilions</li>
+                            </ul>
+                        </div>
+                        <button class="w-full btn-gold py-3 bg-laya-gold text-laya-dark text-xs font-bold uppercase tracking-widest hover:bg-laya-dark hover:text-white transition">Inquire About Appointments</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+
+    <!-- FOOTER (Redesigned & Expanded) -->
+    <footer class="bg-laya-dark text-white pt-24 pb-12 border-t border-white/10">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                
+                <!-- Column 1: Brand -->
+                <div class="space-y-6">
+                    <h3 class="text-3xl font-serif tracking-widest uppercase text-laya-gold">Laya</h3>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">
+                        A sanctuary for the soul. We invite you to disconnect from the world and reconnect with yourself in the pristine embrace of the Maldives.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-white hover:text-laya-gold transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-white hover:text-laya-gold transition"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-white hover:text-laya-gold transition"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Contact -->
+                <div class="space-y-6">
+                    <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-gray-500">Contact Us</h4>
+                    <ul class="space-y-4 text-sm text-gray-300 font-light">
+                        <li class="flex items-start">
+                            <i data-lucide="map-pin" class="w-4 h-4 mr-3 text-laya-gold mt-0.5"></i>
+                            <span>Paradise Island, North Atoll,<br>Republic of Maldives</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="phone" class="w-4 h-4 mr-3 text-laya-gold"></i>
+                            <span>+960 123 4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="mail" class="w-4 h-4 mr-3 text-laya-gold"></i>
+                            <span>reservations@layaresorts.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Quick Links -->
+                <div class="space-y-6">
+                    <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-gray-500">Explore</h4>
+                    <ul class="space-y-3 text-sm text-gray-300 font-light">
+                        <li><a href="#" onclick="router('home')" class="hover:text-laya-gold transition">Home</a></li>
+                        <li><a href="#" onclick="router('about')" class="hover:text-laya-gold transition">Our Story</a></li>
+                        <li><a href="#" onclick="router('suites')" class="hover:text-laya-gold transition">Villas & Suites</a></li>
+                        <li><a href="#" onclick="router('experience')" class="hover:text-laya-gold transition">Dining & Wellness</a></li>
+                        <li><a href="#" class="hover:text-laya-gold transition">Press Room</a></li>
+                        <li><a href="#" class="hover:text-laya-gold transition">Careers</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Newsletter -->
+                <div class="space-y-6">
+                    <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-gray-500">Newsletter</h4>
+                    <p class="text-gray-400 text-sm font-light">Subscribe for exclusive offers and island news.</p>
+                    <form onsubmit="event.preventDefault();" class="space-y-3">
+                        <input type="email" placeholder="Email Address" class="w-full bg-white/5 border border-white/10 p-3 text-sm text-white focus:outline-none focus:border-laya-gold transition rounded-sm">
+                        <button class="w-full bg-laya-gold text-laya-dark text-xs font-bold uppercase tracking-widest py-3 hover:bg-white transition duration-300">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Bottom Row -->
+            <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] text-gray-500 uppercase tracking-widest">
+                <p>&copy; 2024 Laya Resorts. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-laya-gold transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-laya-gold transition">Terms of Service</a>
+                    <a href="#" class="hover:text-laya-gold transition">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // --- Reveal on Scroll Animation Logic ---
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        function initAnimations() {
+            document.querySelectorAll('.reveal').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // --- Global State for Booking ---
+        let currentRate = 450;
+        let currentRoom = "Oceanfront Villa";
+
+        // --- Loading Sequence ---
+        window.addEventListener('load', () => {
+            const desktopLoader = document.getElementById('desktop-loader');
+            const mobileLoader = document.getElementById('mobile-loader');
+            
+            // Desktop Logic
+            const progressBar = document.getElementById('desktop-progress');
+            const progressText = document.getElementById('desktop-percent');
+            const statusText = document.getElementById('desktop-status');
+            
+            // Mobile Logic: Just a simple timeout simulation for the elegant loader
+            const statuses = [
+                "Preparing your sanctuary...",
+                "Chilling the champagne...",
+                "Fluffing the pillows...",
+                "Smoothing the sands..."
+            ];
+            
+            let width = 0;
+            const interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    if(statusText) statusText.innerText = "Welcome to Paradise";
+                    
+                    // Open Curtain or Fade Out based on device
+                    setTimeout(() => {
+                        document.getElementById('loader-wrapper').classList.add('loader-open');
+                        
+                        // Start Testimonials & Animations
+                        startTestimonialLoop();
+                        initAnimations();
+                        
+                        // Remove from DOM
+                        setTimeout(() => { 
+                            document.getElementById('loader-wrapper').style.display = 'none'; 
+                        }, 1500);
+                    }, 500);
+                } else {
+                    width++;
+                    // Update Desktop
+                    if(progressBar) progressBar.style.width = width + '%';
+                    if(progressText) progressText.innerText = width + '%';
+                    
+                    if (width % 25 === 0) {
+                        const statusIndex = (width / 25) - 1;
+                        if (statusText && statuses[statusIndex]) {
+                            statusText.innerText = statuses[statusIndex];
+                        }
+                    }
+                }
+            }, 20); 
+        });
+
+        // --- Testimonial Slideshow Logic ---
+        let testimonialIndex = 0;
+        const slides = document.querySelectorAll('.testimonial-slide');
+        const dots = document.querySelectorAll('.testimonial-dot');
+        let slideInterval;
+
+        function setTestimonial(index) {
+            clearInterval(slideInterval);
+            startTestimonialLoop();
+            
+            slides.forEach(s => s.classList.remove('active'));
+            dots.forEach(d => {
+                d.classList.remove('bg-laya-dark');
+                d.classList.add('bg-gray-300');
+            });
+            
+            testimonialIndex = index;
+            slides[testimonialIndex].classList.add('active');
+            dots[testimonialIndex].classList.remove('bg-gray-300');
+            dots[testimonialIndex].classList.add('bg-laya-dark');
+        }
+
+        function startTestimonialLoop() {
+            slideInterval = setInterval(() => {
+                let nextIndex = (testimonialIndex + 1) % slides.length;
+                setTestimonial(nextIndex);
+                clearInterval(slideInterval); 
+                startTestimonialLoop();
+            }, 5000);
+        }
+
+        // --- Router Logic ---
+        function router(pageId) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            document.querySelectorAll('.page-section').forEach(el => {
+                el.classList.remove('active');
+                el.querySelectorAll('.reveal').forEach(r => r.classList.remove('active'));
+                setTimeout(() => { if(!el.classList.contains('active')) el.style.display = 'none'; }, 500);
+            });
+
+            const target = document.getElementById(pageId);
+            target.style.display = 'block';
+            void target.offsetWidth; 
+            target.classList.add('active');
+
+            setTimeout(() => initAnimations(), 100);
+            updateNavbar(pageId);
+        }
+
+        function updateNavbar(pageId) {
+            const nav = document.getElementById('navbar');
+            const isHome = pageId === 'home';
+            const isScrolled = window.scrollY > 50;
+            
+            // Set nav link colors based on active page or scroll position
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                if (isHome && !isScrolled) {
+                    link.classList.add('text-white/90');
+                    link.classList.remove('text-gray-300');
+                } else {
+                    link.classList.remove('text-white/90');
+                    link.classList.add('text-gray-300');
+                }
+            });
+
+            if (isHome && !isScrolled) {
+                nav.classList.remove('bg-laya-dark', 'shadow-lg', 'py-4');
+                nav.classList.add('bg-transparent', 'py-6');
+            } else {
+                nav.classList.add('bg-laya-dark', 'shadow-lg', 'py-4');
+                nav.classList.remove('bg-transparent', 'py-6');
+            }
+        }
+
+
+        // --- Navbar Scroll Effect ---
+        window.addEventListener('scroll', () => {
+            const homeSection = document.getElementById('home');
+            const nav = document.getElementById('navbar');
+            
+            // Only apply scroll effect if we are on the home page
+            if (homeSection.classList.contains('active')) {
+                const isScrolled = window.scrollY > 50;
+                
+                // Update nav bar background
+                if (isScrolled) {
+                    nav.classList.add('bg-laya-dark', 'shadow-lg', 'py-4');
+                    nav.classList.remove('bg-transparent', 'py-6');
+                } else {
+                    nav.classList.remove('bg-laya-dark', 'shadow-lg', 'py-4');
+                    nav.classList.add('bg-transparent', 'py-6');
+                }
+
+                // Update nav link colors
+                const navLinks = document.querySelectorAll('.nav-link');
+                navLinks.forEach(link => {
+                    if (isScrolled) {
+                        link.classList.remove('text-white/90');
+                        link.classList.add('text-gray-300');
+                    } else {
+                        link.classList.add('text-white/90');
+                        link.classList.remove('text-gray-300');
+                    }
+                });
+            }
+        });
+
+        // --- Mobile Menu ---
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('translate-x-full');
+            menu.classList.toggle('menu-open');
+        }
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMenu);
+        document.getElementById('close-menu-btn').addEventListener('click', toggleMenu);
+
+        // --- Booking Logic ---
+        function prefillBooking(roomName, rate) {
+            router('booking');
+            const radios = document.getElementsByName('room');
+            
+            let rateValue = rate;
+            // Ensure rate is a string for comparison
+            if (typeof rate !== 'string') {
+                rateValue = rate.toString();
+            }
+
+            for (const radio of radios) {
+                if (radio.value === rateValue) {
+                    radio.checked = true;
+                } else {
+                    radio.checked = false;
+                }
+            }
+            updateRoomDisplay(roomName, rate);
+        }
+
+        function updateRoomDisplay(name, rate) {
+            currentRoom = name;
+            currentRate = rate;
+            document.getElementById('summary-room-name').innerText = name;
+            document.getElementById('summary-rate').innerText = '$' + rate;
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            const checkInInput = document.getElementById('checkIn').value;
+            const checkOutInput = document.getElementById('checkOut').value;
+            const nightsDisplay = document.getElementById('summary-nights');
+            const totalDisplay = document.getElementById('summary-total');
+
+            if (checkInInput && checkOutInput) {
+                const checkIn = new Date(checkInInput);
+                const checkOut = new Date(checkOutInput);
+
+                if (checkOut > checkIn) {
+                    const diffTime = Math.abs(checkOut - checkIn);
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+                    nightsDisplay.innerText = diffDays + " Night" + (diffDays > 1 ? "s" : "");
+                    totalDisplay.innerText = "$" + (diffDays * currentRate).toLocaleString();
+                    return;
+                }
+            }
+            
+            // Reset if dates are invalid or empty
+            nightsDisplay.innerText = "--";
+            totalDisplay.innerText = "$0";
+        }
+
+        // Initialize to ensure correct summary display on load if booking page is routed
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check if the current visible page is 'booking' on load
+            if (document.getElementById('booking').classList.contains('active')) {
+                // If it is, ensure the booking summary is calculated with initial values
+                calculateTotal();
+            }
+        });
+    </script>
+</body>
+</html>
