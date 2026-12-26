@@ -226,13 +226,26 @@
         /* Sliding active-nav indicator */
         .desktop-nav { position: relative; }
         .nav-indicator {
+            /* margin:0 is essential: Tailwind space-x-* would otherwise add
+               2.5rem margin-left to this span and shift it past the label. */
             position: absolute; top: calc(50% + 20px); left: 0; height: 2px; width: 0;
-            background: linear-gradient(90deg, transparent, #E5C585, #C5A059, transparent);
-            opacity: 0; pointer-events: none;
-            transition: transform .55s cubic-bezier(.22,.61,.21,1), width .55s cubic-bezier(.22,.61,.21,1), opacity .3s ease;
+            margin: 0 !important;
+            background: linear-gradient(90deg, #C5A059, #E5C585, #C5A059);
+            border-radius: 2px;
+            opacity: 0; pointer-events: none; will-change: transform;
+            transition: transform .45s cubic-bezier(.22,.61,.21,1), width .45s cubic-bezier(.22,.61,.21,1), opacity .25s ease;
         }
         .nav-indicator.ready { opacity: 1; }
         .nav-link { padding-bottom: 2px; }
+        /* Page heroes extend under the fixed nav (no light strip above them);
+           top padding clears the nav so headings stay readable. */
+        .page-hero { padding-top: 6rem; }
+        .page-hero::after {
+            content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+            background: linear-gradient(180deg, rgba(15,23,42,.55), rgba(15,23,42,.25) 55%, rgba(15,23,42,.55));
+        }
+        .page-hero > .relative { z-index: 2; }
+        .page-hero h2 { text-shadow: 0 2px 24px rgba(0,0,0,.55); }
 
         /* Hero: slow drift, sequenced headline, drawing gold rules, tide divider */
         @keyframes heroDrift { from { transform: scale(1.02) translateY(0); } to { transform: scale(1.09) translateY(-1.5%); } }
@@ -418,7 +431,7 @@
                 </div>
             </div>
             
-            <p class="hero-side-note hidden xl:block absolute right-10 top-1/2 -translate-y-1/2 z-10 text-[10px] uppercase text-white/70" aria-hidden="true">Indian Ocean — Concept</p>
+            <p class="hero-side-note hidden 2xl:block absolute right-16 top-1/2 -translate-y-1/2 z-10 text-[10px] uppercase text-white/70" aria-hidden="true">Indian Ocean — Concept</p>
             <div class="tide-divider" aria-hidden="true">
                 <svg class="tide-back" viewBox="0 0 2880 64" preserveAspectRatio="none"><path fill="#E5C585" d="M0,40 C240,8 480,72 720,40 C960,8 1200,72 1440,40 C1680,8 1920,72 2160,40 C2400,8 2640,72 2880,40 L2880,64 L0,64 Z"/></svg>
                 <svg class="tide-front" viewBox="0 0 2880 64" preserveAspectRatio="none"><path fill="#ffffff" d="M0,44 C240,76 480,12 720,44 C960,76 1200,12 1440,44 C1680,76 1920,12 2160,44 C2400,76 2640,12 2880,44 L2880,64 L0,64 Z"/></svg>
@@ -800,11 +813,11 @@
     </div>
 
     <!-- ================= PAGE: ABOUT ================= -->
-    <div id="about" class="page-section pt-24 min-h-screen bg-laya-sand">
+    <div id="about" class="page-section min-h-screen bg-laya-sand">
         
         <!-- About Hero -->
-        <header class="relative bg-laya-dark h-[50vh] flex items-center justify-center overflow-hidden">
-            <div role="img" aria-label="Resort scenery in the Maldives" class="absolute inset-0 bg-cover bg-center opacity-40" style="background-image: url(\'https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80\');"></div>
+        <header class="page-hero relative bg-laya-dark h-[50vh] min-h-[26rem] flex items-center justify-center overflow-hidden">
+            <div role="img" aria-label="Resort scenery in the Maldives" class="absolute inset-0 z-0 bg-cover bg-center opacity-55" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
             <div class="relative z-10 text-center text-white p-8">
                 <h2 class="text-5xl md:text-7xl font-serif mb-4" tabindex="-1" data-page-heading>Our Story</h2>
                 <p class="text-laya-gold tracking-[0.3em] uppercase text-xs">A Concept in Conscious Luxury</p>
@@ -882,11 +895,11 @@
     </div>
 
     <!-- ================= PAGE: SUITES ================= -->
-    <div id="suites" class="page-section pt-24 min-h-screen bg-laya-sand">
+    <div id="suites" class="page-section min-h-screen bg-laya-sand">
         
         <!-- Suites Hero -->
-        <header class="relative bg-laya-dark h-[60vh] flex items-center justify-center overflow-hidden">
-            <div role="img" aria-label="Resort scenery in the Maldives" class="absolute inset-0 bg-cover bg-center opacity-40 animate-ken-burns" style="background-image: url(\'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80\');"></div>
+        <header class="page-hero relative bg-laya-dark h-[60vh] min-h-[28rem] flex items-center justify-center overflow-hidden">
+            <div role="img" aria-label="Resort scenery in the Maldives" class="absolute inset-0 z-0 bg-cover bg-center opacity-55 animate-ken-burns" style="background-image: url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
             <div class="relative z-10 text-center text-white p-8">
                 <h2 class="text-6xl md:text-8xl font-serif mb-4" tabindex="-1" data-page-heading>The Collection</h2>
                 <p class="text-laya-gold tracking-[0.3em] uppercase text-sm">Where the horizon is your private view</p>
@@ -967,11 +980,11 @@
     </div>
 
     <!-- ================= PAGE: EXPERIENCE ================= -->
-    <div id="experience" class="page-section pt-24 min-h-screen bg-laya-sand">
+    <div id="experience" class="page-section min-h-screen bg-laya-sand">
         
         <!-- Experience Hero -->
-        <header class="relative bg-laya-dark h-[50vh] flex items-center justify-center overflow-hidden">
-            <div role="img" aria-label="Resort scenery in the Maldives" class="absolute inset-0 bg-cover bg-center opacity-40" style="background-image: url(\'https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80\');"></div>
+        <header class="page-hero relative bg-laya-dark h-[50vh] min-h-[26rem] flex items-center justify-center overflow-hidden">
+            <div role="img" aria-label="Resort scenery in the Maldives" class="absolute inset-0 z-0 bg-cover bg-center opacity-55" style="background-image: url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
             <div class="relative z-10 text-center text-white p-8">
                 <h2 class="text-5xl md:text-7xl font-serif mb-4" tabindex="-1" data-page-heading>The Laya Experience</h2>
                 <p class="text-laya-gold tracking-[0.3em] uppercase text-xs">A world designed around you</p>
@@ -1008,7 +1021,7 @@
                     </div>
                     <!-- Dining 3: Sand Bar -->
                     <div class="relative group h-96 overflow-hidden rounded-sm shadow-lg reveal reveal-delay-200">
-                        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transition duration-1000 group-hover:scale-110" alt="Beachside dining at sunset" loading="lazy" decoding="async" width="1200" height="800">
+                        <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transition duration-1000 group-hover:scale-110" alt="Palm trees and turquoise lagoon beside the Sand Bar beach" loading="lazy" decoding="async" width="1200" height="800">
                         <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-6 transition duration-300 group-hover:bg-black/60">
                             <h3 class="text-2xl font-serif text-white mb-1">Sand Bar</h3>
                             <p class="text-xs text-laya-gold uppercase tracking-widest mb-3">Signature Cocktails</p>
@@ -1181,18 +1194,44 @@
             setTimeout(revealInViewport, 4000);
         }
 
-        /* --- Sliding active-nav indicator --- */
+        /* --- Sliding active-nav indicator ---
+           Measured from getBoundingClientRect (not offsetLeft/offsetWidth):
+           offsetLeft is relative to offsetParent and the span also inherited
+           Tailwind space-x margin, which shifted/stretched the line past the
+           active label. We measure the label text itself (so the padded
+           Reserve Stay button gets a label-width line, centred under it)
+           and clamp inside the nav. */
         function moveNavIndicator() {
             const indicator = document.getElementById('nav-indicator');
             if (!indicator) return;
+            const nav = indicator.parentElement;
             const link = document.querySelector('.desktop-nav [data-route="' + currentPage + '"]');
-            if (!link || !link.offsetWidth) { indicator.classList.remove('ready'); return; }
-            indicator.style.width = link.offsetWidth + 'px';
-            indicator.style.transform = 'translateX(' + link.offsetLeft + 'px)';
+            if (!nav || !link) { indicator.classList.remove('ready'); return; }
+            const navRect = nav.getBoundingClientRect();
+            if (!navRect.width) { indicator.classList.remove('ready'); return; }
+            let labelRect = null;
+            const textNode = Array.from(link.childNodes).find(n => n.nodeType === 3 && n.textContent.trim());
+            if (textNode && document.createRange) {
+                const range = document.createRange();
+                const raw = textNode.textContent; const start = raw.length - raw.trimStart().length; range.setStart(textNode, start); range.setEnd(textNode, start + raw.trim().length);
+                const r = range.getBoundingClientRect();
+                if (r.width) labelRect = r;
+            }
+            if (!labelRect) labelRect = link.getBoundingClientRect();
+            if (!labelRect.width) { indicator.classList.remove('ready'); return; }
+            const width = Math.min(labelRect.width, navRect.width);
+            const left = Math.max(0, Math.min(labelRect.left - navRect.left, navRect.width - width));
+            indicator.style.width = width + 'px';
+            indicator.style.transform = 'translateX(' + left + 'px)';
             indicator.classList.add('ready');
         }
-        window.addEventListener('resize', moveNavIndicator);
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveNavIndicator);
+        let navResizeTimer = null;
+        window.addEventListener('resize', () => {
+            moveNavIndicator();
+            clearTimeout(navResizeTimer);
+            navResizeTimer = setTimeout(moveNavIndicator, 120);
+        });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(moveNavIndicator));
 
         /* --- Animated booking total (instant under reduced motion / no rAF) --- */
         let displayedTotal = 0, totalTween = null;
@@ -1242,6 +1281,7 @@
             }
             updateNavbar();
             requestAnimationFrame(() => { moveNavIndicator(); revealInViewport(); });
+            setTimeout(moveNavIndicator, 80);
             if (focusHeading) {
                 const heading = document.querySelector('#' + pageId + ' [data-page-heading], #' + pageId + ' h1, #' + pageId + ' h2');
                 if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
